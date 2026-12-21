@@ -80,6 +80,11 @@ export function preprocess(api) {
 							this.addWatchFile(dep);
 						}
 					}
+					if (preprocessed.code === code && !preprocessed.map) {
+						// nothing changed, e.g. only markup preprocessors that inspect the component ran.
+						// returning the code without a map would remove the component from the build sourcemap
+						return;
+					}
 
 					/** @type {Rollup.SourceDescription}*/
 					const result = { code: preprocessed.code };
